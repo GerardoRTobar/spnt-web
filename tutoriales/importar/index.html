@@ -51,49 +51,63 @@
 
   <main id="contenido" class="wrap doc">
     <h1>Importar movimientos</h1>
-    <p class="dek">Cómo armar el archivo para agregar movimientos a SPNT.</p>
-    <p class="lead">En la app, Ajustes › Datos › Importar movimientos agrega movimientos desde un CSV sin borrar nada de lo que ya tenés. Antes de agregar ves qué entra, qué parece repetido y qué tiene errores.</p>
+    <p class="dek">Traé tus movimientos desde un archivo, sin escribirlos uno por uno.</p>
+    <p class="lead">Sirve el CSV de tu banco, una hoja de cálculo o lo que arme tu IA. Solo agrega: no borra nada de lo que ya tenés, y antes de agregar ves todo.</p>
 
-    <h2 class="group-title">El archivo</h2>
-    <p>Un CSV en UTF-8 con una fila por movimiento. La primera fila es el encabezado. Se aceptan comas o punto y coma, y el orden de las columnas no importa. Los nombres de las columnas van en inglés, como en la tabla.</p>
-
-    <h2 class="group-title">Columnas</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Columna</th><th>Obligatoria</th><th>Qué lleva</th></tr></thead>
-        <tbody>
-          <tr><td><code>date</code></td><td>Sí</td><td>La fecha como AAAA-MM-DD, por ejemplo 2026-11-20.</td></tr>
-          <tr><td><code>amount</code></td><td>Sí</td><td>Número con punto decimal, sin símbolo de moneda ni separador de miles. Negativo si salió dinero, positivo si entró.</td></tr>
-          <tr><td><code>kind</code></td><td>No</td><td>Vacío: se deduce del signo y de si es cuenta o tarjeta. Si no: expense, income, transfer, cardCharge, cardCredit o cardPayment.</td></tr>
-          <tr><td><code>account</code></td><td>Sí</td><td>El nombre de una cuenta o tarjeta, como está en la app. No importan mayúsculas ni tildes.</td></tr>
-          <tr><td><code>destination</code></td><td>En transfer y cardPayment</td><td>La cuenta de destino, o la tarjeta que pagás.</td></tr>
-          <tr><td><code>category, subcategory</code></td><td>No</td><td>Como están en la app. Vacías: queda sin categoría.</td></tr>
-          <tr><td><code>note</code></td><td>No</td><td>La descripción, por ejemplo el comercio.</td></tr>
-          <tr><td><code>tags</code></td><td>No</td><td>Etiquetas separadas por |.</td></tr>
-          <tr><td><code>currency</code></td><td>No</td><td>Código de 3 letras como EUR. Vacía: tu moneda principal.</td></tr>
-          <tr><td><code>statement</code></td><td>No</td><td>Solo tarjetas: la fecha de cierre del estado de cuenta, si querés elegirlo.</td></tr>
-          <tr><td><code>pending</code></td><td>No</td><td>true si está pendiente de pago.</td></tr>
-          <tr><td><code>external_id</code></td><td>No, pero conviene</td><td>Un id estable de la fuente: el id del correo o el número de autorización. Con él, importar de nuevo el mismo archivo no duplica nada.</td></tr>
-        </tbody>
-      </table>
+    <h2 class="group-title">En 3 pasos</h2>
+    <ol class="steps">
+      <li><b>Armá el archivo.</b> En SPNT, abrí Ajustes › Datos › <b>Importar movimientos</b>. Llená la plantilla, o tocá <b>Que tu IA lo arme por vos</b>: se copian las indicaciones; pegalas en ChatGPT, Claude o la IA que uses junto con tus estados de cuenta, y guardá el CSV que te devuelve.</li>
+      <li><b>Elegilo.</b> Tocá <b>Elegir archivo</b> y buscalo en Archivos. También podés abrirlo desde Mail o Archivos con «Abrir con… › SPNT».</li>
+      <li><b>Revisá y agregá.</b> La vista previa te muestra qué entra, qué parece repetido y qué tiene errores. Tocá <b>Agregar</b>. Después podés editar cada movimiento o deshacer toda la importación.</li>
+    </ol>
+    <div class="flow">
+      <figure class="flow-item">
+        <div class="iphone"><img src="/img/es/importar/pantalla.jpg" width="598" height="1300" alt="La pantalla Importar movimientos, con Llená la plantilla y Que tu IA lo arme por vos." loading="lazy"></div>
+        <figcaption>Las dos formas de armar el archivo.</figcaption>
+      </figure>
+      <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure class="flow-item">
+        <div class="iphone"><video class="loop" data-loop="/video/es/clip-importar" poster="/video/es/clip-importar.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Video: se toca Elegir archivo, se elige mis-movimientos.csv en Archivos, la vista previa muestra 6 movimientos nuevos, se toca Agregar y luego Revisar y editar."></video></div>
+        <figcaption>Elegís el archivo, lo revisás y lo agregás.</figcaption>
+      </figure>
     </div>
 
-    <h2 class="group-title">Ejemplo</h2>
-    <pre class="code"><code>date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
-2026-11-20,-12.50,,Visa,,Alimentación,Restaurantes,Pizza Hut,,,gmail:18c3f2a9b
-2026-11-21,-8.99,,Visa,,Entretenimiento,Streaming,NETFLIX.COM,,,gmail:18c3f9d01
-2026-11-22,100,transfer,Planilla,Ahorros,,,,,,
-2026-11-23,1200,,Planilla,,Salario,Sueldo,Quincena,,,</code></pre>
-
-    <h2 class="group-title">Con tu asistente</h2>
-    <p>Si querés, tu asistente de IA (ChatGPT, Claude…) te arma el archivo. Lo que le pases queda en ese servicio, con sus reglas:</p>
-    <ol class="steps">
-      <li>En la app, abrí Ajustes › Datos › Importar movimientos y tocá «Que tu IA lo arme por ti». Se copian las indicaciones, con tus cuentas, tarjetas y categorías.</li>
-      <li>Pegalas en tu asistente junto con tus correos, estados de cuenta o lo que tengas.</li>
-      <li>Guardá el CSV que te devuelve y elegilo en la app, o abrilo desde Archivos o Mail con «Abrir con… › SPNT».</li>
-    </ol>
-
-    <p>¿Sin la app a mano? Copiá las indicaciones, completá tus cuentas, tarjetas y categorías al final y pegalas en tu asistente:</p>
+    <h2 class="group-title">Más detalles</h2>
+    <div class="accordion">
+      <details id="a-mano">
+        <summary><span class="q"><b>Armar el archivo a mano</b><small>Columnas y un ejemplo</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Un CSV con una fila por movimiento y el encabezado en la primera. Bastan <code>date</code> (AAAA-MM-DD), <code>amount</code> (negativo si salió dinero) y <code>account</code>, con los nombres como están en la app. Lo demás es opcional.</p>
+          <pre class="code"><code>date,amount,account,category,subcategory,note
+2026-11-26,-46.20,Visa Gold,Alimentación,Supermercado,FreshMart
+2026-11-27,-12.50,Visa Gold,Alimentación,Restaurantes,Pizzeria Roma
+2026-12-01,-9.80,Banco Principal,Transporte,Uber / Taxi,Uber</code></pre>
+          <h3>Todas las columnas</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Columna</th><th>Obligatoria</th><th>Qué lleva</th></tr></thead>
+              <tbody>
+                <tr><td><code>date</code></td><td>Sí</td><td>La fecha como AAAA-MM-DD, por ejemplo 2026-11-20.</td></tr>
+                <tr><td><code>amount</code></td><td>Sí</td><td>Número con punto decimal, sin símbolo de moneda ni separador de miles. Negativo si salió dinero, positivo si entró.</td></tr>
+                <tr><td><code>kind</code></td><td>No</td><td>Vacío: se deduce del signo y de si es cuenta o tarjeta. Si no: expense, income, transfer, cardCharge, cardCredit o cardPayment.</td></tr>
+                <tr><td><code>account</code></td><td>Sí</td><td>El nombre de una cuenta o tarjeta, como está en la app. No importan mayúsculas ni tildes.</td></tr>
+                <tr><td><code>destination</code></td><td>En transfer y cardPayment</td><td>La cuenta de destino, o la tarjeta que pagás.</td></tr>
+                <tr><td><code>category, subcategory</code></td><td>No</td><td>Como están en la app. Vacías: queda sin categoría.</td></tr>
+                <tr><td><code>note</code></td><td>No</td><td>La descripción, por ejemplo el comercio.</td></tr>
+                <tr><td><code>tags</code></td><td>No</td><td>Etiquetas separadas por |.</td></tr>
+                <tr><td><code>currency</code></td><td>No</td><td>Código de 3 letras como EUR. Vacía: tu moneda principal.</td></tr>
+                <tr><td><code>statement</code></td><td>No</td><td>Solo tarjetas: la fecha de cierre del estado de cuenta, si querés elegirlo.</td></tr>
+                <tr><td><code>pending</code></td><td>No</td><td>true si está pendiente de pago.</td></tr>
+                <tr><td><code>external_id</code></td><td>No, pero conviene</td><td>Un id estable de la fuente: el id del correo o el número de autorización. Con él, importar de nuevo el mismo archivo no duplica nada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details id="con-ia">
+        <summary><span class="q"><b>Las indicaciones para tu IA</b><small>Si no tenés la app a mano</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Lo que le pases a tu IA queda en ese servicio, con sus reglas. Copiá las indicaciones, completá al final tus cuentas, tarjetas y categorías y pegalas junto con tus movimientos:</p>
     <div class="copyable"><button type="button" class="copy-btn" data-done="Copiado">Copiar</button><pre class="code"><code>Convierte mis movimientos en un archivo CSV descargable para importarlo en la app SPNT. Una fila por movimiento, con este encabezado exacto:
 date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
 
@@ -115,13 +129,18 @@ Mis cuentas: [tus cuentas]
 Mis tarjetas: [tus tarjetas]
 Categorías de gastos: [tus categorías de gastos]
 Categorías de ingresos: [tus categorías de ingresos]</code></pre></div>
-
-
-    <h2 class="group-title">Si importás mucho historial</h2>
-    <p>Lo más simple es importar lo que falta desde que empezaste a usar SPNT. Si querés traer meses o años anteriores, tené en cuenta dos cosas:</p>
-    <p><b>Cuentas.</b> El saldo de una cuenta es su saldo inicial más sus movimientos. Si creaste la cuenta con el saldo de hoy e importás meses anteriores, esos gastos se descuentan otra vez. Para un historial completo, poné como saldo inicial el que tenía la cuenta el primer día del historial.</p>
-    <p><b>Tarjetas.</b> Cada compra va al corte de su fecha, aunque ya esté cerrado. Incluí también los pagos de tarjeta de esos meses: si faltan, esos cortes quedan con saldo pendiente. Las compras de un corte que ya pagaste quedan aparte y no entran salvo que las marqués: si el corte está cuadrado, lo más probable es que sobren.</p>
-    <p>Antes de agregar, la vista previa te avisa de las dos cosas.</p>
+        </div>
+      </details>
+      <details id="historial">
+        <summary><span class="q"><b>Si traés mucho historial</b><small>Saldos iniciales y cortes de tarjeta</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+              <p>Lo más simple es importar lo que falta desde que empezaste a usar SPNT. Si querés traer meses o años anteriores, tené en cuenta dos cosas:</p>
+              <p><b>Cuentas.</b> El saldo de una cuenta es su saldo inicial más sus movimientos. Si creaste la cuenta con el saldo de hoy e importás meses anteriores, esos gastos se descuentan otra vez. Para un historial completo, poné como saldo inicial el que tenía la cuenta el primer día del historial.</p>
+              <p><b>Tarjetas.</b> Cada compra va al corte de su fecha, aunque ya esté cerrado. Incluí también los pagos de tarjeta de esos meses: si faltan, esos cortes quedan con saldo pendiente. Las compras de un corte que ya pagaste quedan aparte y no entran salvo que las marqués: si el corte está cuadrado, lo más probable es que sobren.</p>
+              <p>Antes de agregar, la vista previa te avisa de las dos cosas.</p>
+        </div>
+      </details>
+    </div>
 
     <h2 class="group-title">Preguntas</h2>
     <div class="accordion">
@@ -135,12 +154,6 @@ Categorías de ingresos: [tus categorías de ingresos]</code></pre></div>
         <summary><span class="q"><b>¿Y si importo dos veces el mismo archivo?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p>Las filas con el mismo external_id se saltan. Las que no lo tienen y se parecen a algo que ya está (mismo monto, misma cuenta, fechas cercanas) aparecen como posibles duplicados y no entran salvo que las marques.</p>
-        </div>
-      </details>
-      <details id="deshacer">
-        <summary><span class="q"><b>¿Cómo deshago una importación?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body">
-          <p>En la misma pantalla, bajo «Importaciones», cada una tiene «Deshacer», que borra los movimientos que agregó.</p>
         </div>
       </details>
       <details id="no-existe">
