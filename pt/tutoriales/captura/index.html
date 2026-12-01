@@ -97,7 +97,7 @@
             </div>
             <ol class="steps">
               <li>Toque em <b>Adicionar Atalho</b> no app Atalhos.</li>
-              <li>Abra o atalho “Apple Pay spnt” e toque no bloco <b>Quando … for usado</b>. Escolha <b>seus cartões</b> (os da Wallet que você quer registrar). Deixe <b>Automação</b> ativado e <b>Notificar</b> desativado.</li>
+              <li>Abra o atalho “Apple Pay spnt” e toque no bloco <b>Quando … for usado</b>. Escolha <b>seus cartões</b> (os da Wallet que você quer registrar). Ative <b>Automação</b> (vem desativada) e deixe <b>Notificar</b> desativado.</li>
               <li>Toque em <b>ⓘ</b> na barra de baixo › <b>Privacidade</b> e ative <b>Permitir execução com o dispositivo bloqueado</b> e <b>spnt</b>.</li>
             </ol>
             <p>Pronto. No seu próximo pagamento com Apple Pay chega “Do Apple Pay: $12.50 em Estabelecimento”. Na primeira vez com cada cartão, o SPNT pergunta qual é; depois ele já vem escolhido.</p>
@@ -135,22 +135,39 @@
         </div>
       </details>
       <details id="sms">
-        <summary><span class="mnum">3</span><span class="q"><b>SMS do banco automático</b><small>2 minutos, passo a passo</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <summary><span class="mnum">3</span><span class="q"><b>SMS do banco automático</b><small>1 minuto, com um atalho</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-      <p>Cada alerta de compra que o seu banco manda entra sozinho. Não há link para isso: o remetente é diferente em cada banco, então leva 2 minutos para montar. Se você tem vários bancos, repita para cada um.</p>
+      <p>Cada alerta de compra que o seu banco manda entra sozinho, mesmo de um número oculto. Um só atalho serve para todos os seus bancos.</p>
         <div class="ios" role="group" aria-label="iOS">
           <input type="radio" name="ios-sms" id="ios-sms-0" checked><label for="ios-sms-0">iOS 27</label>
           <input type="radio" name="ios-sms" id="ios-sms-1"><label for="ios-sms-1">iOS 18 a 26</label>
           <p class="ios-which">Sua versão está em Ajustes › Geral › Sobre.</p>
           <div class="panel">
-            <h3>Com um atalho novo</h3>
+            <h3>Com o atalho pronto</h3>
+            <div class="cta">
+              <a class="button big" href="https://www.icloud.com/shortcuts/1f6fb40bca784c7d987c533d9eefb547" data-atajo="sms"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar atalho</a>
+              <p class="muted">Abra no seu iPhone. O app Atalhos abre com “SMS spnt”.</p>
+            </div>
             <ol class="steps">
-              <li>No Atalhos, toque em <b>+</b> para um atalho novo e dê um nome, por exemplo “spnt SMS do banco”.</li>
-              <li>Adicione o gatilho <b>Mensagem</b> (também aparece na busca do Atalhos, na seção Automação). Em <b>Remetente</b>, escolha o número ou o nome com que o seu banco escreve.</li>
-              <li><b>Adicionar Ação</b> › busque <b>spnt</b> › <b>Registrar de uma mensagem</b>. Toque em “Mensagem” na ação e escolha a variável <b>Mensagem</b>.</li>
-              <li>No bloco do gatilho, deixe <b>Automação</b> ativado e <b>Notificar</b> desativado. Na ação, desative <b>Mostrar ao Executar</b>.</li>
-              <li><b>ⓘ</b> › <b>Privacidade</b>: ative <b>Permitir execução com o dispositivo bloqueado</b> e <b>spnt</b>.</li>
+              <li>Toque em <b>Adicionar Atalho</b> no app Atalhos.</li>
+              <li>Mantenha pressionado “SMS spnt” › <b>Editar</b>. Ele tem quatro blocos: a mensagem contém <b>compra</b>, <b>consumo</b>, <b>cargo</b> ou <b>purchase</b>. Em <b>cada bloco</b>, toque na seta e ative <b>Automação</b> (vêm desativadas).</li>
+              <li>Os alertas do seu banco usam outras palavras, como <b>débito</b> ou <b>pagamento</b>? Toque na palavra de um bloco e escreva uma que eles sempre tragam.</li>
+              <li><b>ⓘ</b> › <b>Privacidade</b>: confira se <b>Permitir execução com o dispositivo bloqueado</b> e <b>spnt</b> estão ativados.</li>
             </ol>
+            <div class="accordion sub">
+              <details id="sms-a-mano">
+                <summary><span class="q"><b>Fazer à mão no iOS 27</b><small>Se você preferir montar o atalho.</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <div class="body">
+                  <ol class="steps">
+                    <li>No Atalhos, toque em <b>+</b> para um atalho novo e dê um nome, por exemplo “spnt SMS do banco”.</li>
+                    <li>Adicione o gatilho <b>Mensagem</b> (também aparece na busca do Atalhos, na seção Automação). Em <b>Remetente</b>, escolha o número ou o nome com que o seu banco escreve.</li>
+                    <li><b>Adicionar Ação</b> › busque <b>spnt</b> › <b>Registrar de uma mensagem</b>. Toque em “Mensagem” na ação e escolha a variável <b>Mensagem</b>.</li>
+                    <li>No bloco do gatilho, deixe <b>Automação</b> ativado e <b>Notificar</b> desativado. Na ação, desative <b>Mostrar ao Executar</b>.</li>
+                    <li><b>ⓘ</b> › <b>Privacidade</b>: ative <b>Permitir execução com o dispositivo bloqueado</b> e <b>spnt</b>.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
           </div>
           <div class="panel">
             <h3>Pela Automação</h3>
@@ -174,7 +191,7 @@
       <details id="privacidad">
         <summary><span class="q"><b>Minhas mensagens saem do iPhone?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>Não. O SPNT lê o texto no seu iPhone, sem internet e sem IA. O Atalhos passa só as mensagens do remetente que você escolheu, não as outras. O texto fica guardado só até você confirmar ou descartar o rascunho, e os rascunhos não são sincronizados: o que sincroniza é a transação que você salva, como sempre.</p>
+          <p>Não. O SPNT lê o texto no seu iPhone, sem internet e sem IA. O Atalhos passa só as mensagens com essas palavras (ou do remetente que você escolheu), não as outras. O texto fica guardado só até você confirmar ou descartar o rascunho, e os rascunhos não são sincronizados: o que sincroniza é a transação que você salva, como sempre.</p>
         </div>
       </details>
       <details id="revisar">
@@ -212,7 +229,7 @@
         <div class="body">
           <ul>
             <li>Confira se <b>Permitir execução com o dispositivo bloqueado</b> está ativado (iOS 27) ou se <b>Executar Imediatamente</b> está escolhido (iOS 18 a 26).</li>
-            <li>Confira se a ação é do <b>spnt</b> e, para o SMS, se o remetente é o do seu banco.</li>
+            <li>Confira se a ação é do <b>spnt</b> e, no SMS, se <b>Automação</b> está ativada em cada bloco e se a palavra (ou o remetente) bate com os alertas do seu banco.</li>
             <li>Se o rascunho entra mas o aviso não: confira as notificações do SPNT nos Ajustes do iPhone e a opção <b>Avisar quando algo chegar</b> em “A revisar”.</li>
           </ul>
           <p>Se um alerta seu for lido errado, mande o texto para <a href="mailto:soporte@spnt.money">soporte@spnt.money</a> (pode esconder o nome ou a autorização) e a gente inclui.</p>

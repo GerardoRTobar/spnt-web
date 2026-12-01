@@ -97,7 +97,7 @@
             </div>
             <ol class="steps">
               <li>Tippe in der App Kurzbefehle auf <b>Kurzbefehl hinzufügen</b>.</li>
-              <li>Öffne den Kurzbefehl „Apple Pay spnt“ und tippe auf den Block <b>Wenn … verwendet wird</b>. Wähle <b>deine Karten</b> (die Wallet-Karten, die du erfassen willst). Lass <b>Automation</b> an und <b>Mitteilen</b> aus.</li>
+              <li>Öffne den Kurzbefehl „Apple Pay spnt“ und tippe auf den Block <b>Wenn … verwendet wird</b>. Wähle <b>deine Karten</b> (die Wallet-Karten, die du erfassen willst). Schalte <b>Automation</b> ein (kommt ausgeschaltet an) und lass <b>Mitteilen</b> aus.</li>
               <li>Tippe unten auf <b>ⓘ</b> › <b>Datenschutz</b> und schalte <b>Ausführen bei gesperrtem Gerät erlauben</b> und <b>spnt</b> ein.</li>
             </ol>
             <p>Fertig. Bei deiner nächsten Apple-Pay-Zahlung kommt „Von Apple Pay: 12,50 $ bei Händler“. Beim ersten Mal mit jeder Karte fragt SPNT, welche es ist; danach ist sie schon gewählt.</p>
@@ -135,22 +135,39 @@
         </div>
       </details>
       <details id="sms">
-        <summary><span class="mnum">3</span><span class="q"><b>Bank-SMS automatisch</b><small>2 Minuten, Schritt für Schritt</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <summary><span class="mnum">3</span><span class="q"><b>Bank-SMS automatisch</b><small>1 Minute, mit einem Kurzbefehl</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-      <p>Jede Kauf-SMS deiner Bank kommt von selbst an. Dafür gibt es keinen Link: Der Absender ist bei jeder Bank anders, deshalb richtest du es in 2 Minuten ein. Hast du mehrere Banken, wiederhole es für jede.</p>
+      <p>Jede Kauf-SMS deiner Bank kommt von selbst an, auch von einer unterdrückten Nummer. Ein Kurzbefehl reicht für alle deine Banken.</p>
         <div class="ios" role="group" aria-label="iOS">
           <input type="radio" name="ios-sms" id="ios-sms-0" checked><label for="ios-sms-0">iOS 27</label>
           <input type="radio" name="ios-sms" id="ios-sms-1"><label for="ios-sms-1">iOS 18 bis 26</label>
           <p class="ios-which">Deine Version steht unter Einstellungen › Allgemein › Info.</p>
           <div class="panel">
-            <h3>Mit einem neuen Kurzbefehl</h3>
+            <h3>Mit dem fertigen Kurzbefehl</h3>
+            <div class="cta">
+              <a class="button big" href="https://www.icloud.com/shortcuts/1f6fb40bca784c7d987c533d9eefb547" data-atajo="sms"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kurzbefehl laden</a>
+              <p class="muted">Öffne den Link auf deinem iPhone. Kurzbefehle öffnet sich mit „SMS spnt“.</p>
+            </div>
             <ol class="steps">
-              <li>Tippe in Kurzbefehle auf <b>+</b> für einen neuen Kurzbefehl und gib ihm einen Namen, zum Beispiel „spnt Bank-SMS“.</li>
-              <li>Füge den Auslöser <b>Nachricht</b> hinzu (er erscheint auch in der Suche von Kurzbefehle, im Bereich Automation). Wähle unter <b>Absender</b> die Nummer oder den Namen, unter dem dir deine Bank schreibt.</li>
-              <li><b>Aktion hinzufügen</b> › suche nach <b>spnt</b> › <b>Aus einer Nachricht erfassen</b>. Tippe in der Aktion auf „Nachricht“ und wähle die Variable <b>Nachricht</b>.</li>
-              <li>Lass im Block des Auslösers <b>Automation</b> an und <b>Mitteilen</b> aus. Schalte in der Aktion <b>Beim Ausführen anzeigen</b> aus.</li>
-              <li><b>ⓘ</b> › <b>Datenschutz</b>: schalte <b>Ausführen bei gesperrtem Gerät erlauben</b> und <b>spnt</b> ein.</li>
+              <li>Tippe in der App Kurzbefehle auf <b>Kurzbefehl hinzufügen</b>.</li>
+              <li>Halte „SMS spnt“ gedrückt › <b>Bearbeiten</b>. Er hat vier Blöcke: Die Nachricht enthält <b>compra</b>, <b>consumo</b>, <b>cargo</b> oder <b>purchase</b>. Tippe in <b>jedem Block</b> auf den Pfeil und schalte <b>Automation</b> ein (sie kommen ausgeschaltet an).</li>
+              <li>Verwenden die SMS deiner Bank andere Wörter, etwa <b>Kauf</b> oder <b>Zahlung</b>? Tippe auf das Wort in einem Block und gib eins ein, das immer vorkommt.</li>
+              <li><b>ⓘ</b> › <b>Datenschutz</b>: Prüfe, ob <b>Ausführen bei gesperrtem Gerät erlauben</b> und <b>spnt</b> eingeschaltet sind.</li>
             </ol>
+            <div class="accordion sub">
+              <details id="sms-a-mano">
+                <summary><span class="q"><b>Von Hand unter iOS 27</b><small>Wenn du den Kurzbefehl lieber selbst baust.</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+                <div class="body">
+                  <ol class="steps">
+                    <li>Tippe in Kurzbefehle auf <b>+</b> für einen neuen Kurzbefehl und gib ihm einen Namen, zum Beispiel „spnt Bank-SMS“.</li>
+                    <li>Füge den Auslöser <b>Nachricht</b> hinzu (er erscheint auch in der Suche von Kurzbefehle, im Bereich Automation). Wähle unter <b>Absender</b> die Nummer oder den Namen, unter dem dir deine Bank schreibt.</li>
+                    <li><b>Aktion hinzufügen</b> › suche nach <b>spnt</b> › <b>Aus einer Nachricht erfassen</b>. Tippe in der Aktion auf „Nachricht“ und wähle die Variable <b>Nachricht</b>.</li>
+                    <li>Lass im Block des Auslösers <b>Automation</b> an und <b>Mitteilen</b> aus. Schalte in der Aktion <b>Beim Ausführen anzeigen</b> aus.</li>
+                    <li><b>ⓘ</b> › <b>Datenschutz</b>: schalte <b>Ausführen bei gesperrtem Gerät erlauben</b> und <b>spnt</b> ein.</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
           </div>
           <div class="panel">
             <h3>Über Automation</h3>
@@ -174,7 +191,7 @@
       <details id="privacidad">
         <summary><span class="q"><b>Verlassen meine Nachrichten das iPhone?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
-          <p>Nein. SPNT liest den Text auf deinem iPhone, ohne Internet und ohne KI. Kurzbefehle gibt nur die Nachrichten des gewählten Absenders weiter, keine anderen. Der Text wird nur aufbewahrt, bis du den Entwurf bestätigst oder verwirfst, und Entwürfe werden nicht synchronisiert: Synchronisiert wird die Buchung, die du speicherst, wie immer.</p>
+          <p>Nein. SPNT liest den Text auf deinem iPhone, ohne Internet und ohne KI. Kurzbefehle gibt nur Nachrichten mit diesen Wörtern (oder vom gewählten Absender) weiter, keine anderen. Der Text wird nur aufbewahrt, bis du den Entwurf bestätigst oder verwirfst, und Entwürfe werden nicht synchronisiert: Synchronisiert wird die Buchung, die du speicherst, wie immer.</p>
         </div>
       </details>
       <details id="revisar">
@@ -212,7 +229,7 @@
         <div class="body">
           <ul>
             <li>Prüfe, ob <b>Ausführen bei gesperrtem Gerät erlauben</b> an ist (iOS 27) oder <b>Sofort ausführen</b> gewählt ist (iOS 18 bis 26).</li>
-            <li>Prüfe, ob die Aktion von <b>spnt</b> ist und, bei SMS, ob der Absender deine Bank ist.</li>
+            <li>Prüfe, ob die Aktion von <b>spnt</b> ist und, bei SMS, ob <b>Automation</b> in jedem Block an ist und das Wort (oder der Absender) zu den SMS deiner Bank passt.</li>
             <li>Kommt der Entwurf, aber keine Mitteilung: Prüfe die Mitteilungen von SPNT in den Einstellungen des iPhone und den Schalter <b>Benachrichtigen, wenn etwas ankommt</b> unter „Zu prüfen“.</li>
           </ul>
           <p>Wird eine deiner SMS falsch gelesen, schick uns den Text an <a href="mailto:soporte@spnt.money">soporte@spnt.money</a> (Name oder Autorisierung kannst du schwärzen), und wir nehmen sie auf.</p>
