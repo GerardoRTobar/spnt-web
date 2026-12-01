@@ -51,49 +51,63 @@
 
   <main id="contenido" class="wrap doc">
     <h1>Importar transações</h1>
-    <p class="dek">Como montar o arquivo para adicionar transações ao SPNT.</p>
-    <p class="lead">No app, Ajustes › Dados › Importar transações adiciona transações de um CSV sem apagar nada do que você já tem. Antes de adicionar, você vê o que entra, o que parece repetido e o que tem erros.</p>
+    <p class="dek">Traga suas transações de um arquivo, sem digitar uma por uma.</p>
+    <p class="lead">Serve o CSV do seu banco, uma planilha ou o que sua IA montar. Só adiciona: nada do que você já tem é apagado, e antes de adicionar você vê tudo.</p>
 
-    <h2 class="group-title">O arquivo</h2>
-    <p>Um CSV em UTF-8 com uma linha por transação. A primeira linha é o cabeçalho. Vírgula ou ponto e vírgula funcionam, e a ordem das colunas não importa. Os nomes das colunas ficam em inglês, como na tabela.</p>
-
-    <h2 class="group-title">Colunas</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Coluna</th><th>Obrigatória</th><th>O que leva</th></tr></thead>
-        <tbody>
-          <tr><td><code>date</code></td><td>Sim</td><td>A data como AAAA-MM-DD, por exemplo 2026-11-20.</td></tr>
-          <tr><td><code>amount</code></td><td>Sim</td><td>Número com ponto decimal, sem símbolo de moeda nem separador de milhar. Negativo se o dinheiro saiu, positivo se entrou.</td></tr>
-          <tr><td><code>kind</code></td><td>Não</td><td>Vazio: deduzido do sinal e de ser conta ou cartão. Senão: expense, income, transfer, cardCharge, cardCredit ou cardPayment.</td></tr>
-          <tr><td><code>account</code></td><td>Sim</td><td>O nome de uma conta ou cartão, como está no app. Maiúsculas e acentos não importam.</td></tr>
-          <tr><td><code>destination</code></td><td>Em transfer e cardPayment</td><td>A conta de destino, ou o cartão que você paga.</td></tr>
-          <tr><td><code>category, subcategory</code></td><td>Não</td><td>Como estão no app. Vazias: fica sem categoria.</td></tr>
-          <tr><td><code>note</code></td><td>Não</td><td>A descrição, por exemplo o estabelecimento.</td></tr>
-          <tr><td><code>tags</code></td><td>Não</td><td>Etiquetas separadas por |.</td></tr>
-          <tr><td><code>currency</code></td><td>Não</td><td>Código de 3 letras como EUR. Vazia: sua moeda principal.</td></tr>
-          <tr><td><code>statement</code></td><td>Não</td><td>Só cartões: a data de fechamento da fatura, se quiser escolher.</td></tr>
-          <tr><td><code>pending</code></td><td>Não</td><td>true se ainda falta pagar.</td></tr>
-          <tr><td><code>external_id</code></td><td>Não, mas convém</td><td>Um id estável da origem: o id do e-mail ou o número de autorização. Com ele, importar de novo o mesmo arquivo não duplica nada.</td></tr>
-        </tbody>
-      </table>
+    <h2 class="group-title">Em 3 passos</h2>
+    <ol class="steps">
+      <li><b>Monte o arquivo.</b> No SPNT, abra Ajustes › Dados › <b>Importar transações</b>. Preencha o modelo, ou toque em <b>Deixe sua IA montar para você</b>: as instruções são copiadas; cole no ChatGPT, Claude ou a IA que você usa junto com seus extratos, e salve o CSV que ela devolver.</li>
+      <li><b>Escolha o arquivo.</b> Toque em <b>Escolher arquivo</b> e encontre-o em Arquivos. Você também pode abri-lo pelo Mail ou Arquivos com “Abrir com… › SPNT”.</li>
+      <li><b>Revise e adicione.</b> A prévia mostra o que entra, o que parece repetido e o que tem erros. Toque em <b>Adicionar</b>. Depois você pode editar cada transação ou desfazer a importação inteira.</li>
+    </ol>
+    <div class="flow">
+      <figure class="flow-item">
+        <div class="iphone"><img src="/img/pt/importar/pantalla.jpg" width="598" height="1300" alt="A tela Importar transações, com Preencha o modelo e Deixe sua IA montar para você." loading="lazy"></div>
+        <figcaption>As duas formas de montar o arquivo.</figcaption>
+      </figure>
+      <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure class="flow-item">
+        <div class="iphone"><video class="loop" data-loop="/video/pt/clip-importar" poster="/video/pt/clip-importar.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Vídeo: toca-se em Escolher arquivo, escolhe-se minhas-transacoes.csv em Arquivos, a prévia mostra 6 transações novas, toca-se em Adicionar e depois em Revisar e editar."></video></div>
+        <figcaption>Você escolhe o arquivo, revisa e adiciona.</figcaption>
+      </figure>
     </div>
 
-    <h2 class="group-title">Exemplo</h2>
-    <pre class="code"><code>date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
-2026-11-20,-12.50,,Visa,,Alimentação,Restaurantes,Pizza Hut,,,gmail:18c3f2a9b
-2026-11-21,-8.99,,Visa,,Entretenimento,Streaming,NETFLIX.COM,,,gmail:18c3f9d01
-2026-11-22,100,transfer,Banco principal,Poupanças,,,,,,
-2026-11-23,1200,,Banco principal,,Salário,,Salário de novembro,,,</code></pre>
-
-    <h2 class="group-title">Com seu assistente</h2>
-    <p>Se quiser, seu assistente de IA (ChatGPT, Claude…) monta o arquivo para você. O que você passar para ele fica nesse serviço, com as regras dele:</p>
-    <ol class="steps">
-      <li>No app, abra Ajustes › Dados › Importar transações e toque em “Deixe sua IA montar para você”. As instruções são copiadas, com suas contas, cartões e categorias.</li>
-      <li>Cole no seu assistente junto com seus e-mails, faturas ou o que tiver.</li>
-      <li>Salve o CSV que ele devolver e escolha no app, ou abra pelo Arquivos ou Mail com “Abrir com… › SPNT”.</li>
-    </ol>
-
-    <p>Sem o app por perto? Copie as instruções, complete suas contas, cartões e categorias no final e cole no seu assistente:</p>
+    <h2 class="group-title">Mais detalhes</h2>
+    <div class="accordion">
+      <details id="a-mano">
+        <summary><span class="q"><b>Montar o arquivo à mão</b><small>Colunas e um exemplo</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Um CSV com uma linha por transação e o cabeçalho na primeira. Bastam <code>date</code> (AAAA-MM-DD), <code>amount</code> (negativo se saiu dinheiro) e <code>account</code>, com os nomes como estão no app. O resto é opcional.</p>
+          <pre class="code"><code>date,amount,account,category,subcategory,note
+2026-11-26,-46.20,Visa Gold,Alimentação,Supermercado,FreshMart
+2026-11-27,-12.50,Visa Gold,Alimentação,Restaurantes,Pizzeria Roma
+2026-12-01,-9.80,Banco principal,Transporte,Uber / Táxi,Uber</code></pre>
+          <h3>Todas as colunas</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Coluna</th><th>Obrigatória</th><th>O que leva</th></tr></thead>
+              <tbody>
+                <tr><td><code>date</code></td><td>Sim</td><td>A data como AAAA-MM-DD, por exemplo 2026-11-20.</td></tr>
+                <tr><td><code>amount</code></td><td>Sim</td><td>Número com ponto decimal, sem símbolo de moeda nem separador de milhar. Negativo se o dinheiro saiu, positivo se entrou.</td></tr>
+                <tr><td><code>kind</code></td><td>Não</td><td>Vazio: deduzido do sinal e de ser conta ou cartão. Senão: expense, income, transfer, cardCharge, cardCredit ou cardPayment.</td></tr>
+                <tr><td><code>account</code></td><td>Sim</td><td>O nome de uma conta ou cartão, como está no app. Maiúsculas e acentos não importam.</td></tr>
+                <tr><td><code>destination</code></td><td>Em transfer e cardPayment</td><td>A conta de destino, ou o cartão que você paga.</td></tr>
+                <tr><td><code>category, subcategory</code></td><td>Não</td><td>Como estão no app. Vazias: fica sem categoria.</td></tr>
+                <tr><td><code>note</code></td><td>Não</td><td>A descrição, por exemplo o estabelecimento.</td></tr>
+                <tr><td><code>tags</code></td><td>Não</td><td>Etiquetas separadas por |.</td></tr>
+                <tr><td><code>currency</code></td><td>Não</td><td>Código de 3 letras como EUR. Vazia: sua moeda principal.</td></tr>
+                <tr><td><code>statement</code></td><td>Não</td><td>Só cartões: a data de fechamento da fatura, se quiser escolher.</td></tr>
+                <tr><td><code>pending</code></td><td>Não</td><td>true se ainda falta pagar.</td></tr>
+                <tr><td><code>external_id</code></td><td>Não, mas convém</td><td>Um id estável da origem: o id do e-mail ou o número de autorização. Com ele, importar de novo o mesmo arquivo não duplica nada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details id="con-ia">
+        <summary><span class="q"><b>As instruções para sua IA</b><small>Se você não estiver com o app</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>O que você passar para sua IA fica nesse serviço, com as regras dele. Copie as instruções, complete no final suas contas, cartões e categorias e cole junto com suas transações:</p>
     <div class="copyable"><button type="button" class="copy-btn" data-done="Copiado">Copiar</button><pre class="code"><code>Converta minhas transações em um arquivo CSV para baixar e importar no app SPNT. Uma linha por transação, com exatamente este cabeçalho:
 date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
 
@@ -115,13 +129,18 @@ Minhas contas: [suas contas]
 Meus cartões: [seus cartões]
 Categorias de despesas: [suas categorias de despesas]
 Categorias de receitas: [suas categorias de receitas]</code></pre></div>
-
-
-    <h2 class="group-title">Se você importar muito histórico</h2>
-    <p>O mais simples é importar o que falta desde que você começou a usar o SPNT. Se quiser trazer meses ou anos anteriores, tenha duas coisas em mente:</p>
-    <p><b>Contas.</b> O saldo de uma conta é o saldo inicial mais as transações. Se você criou a conta com o saldo de hoje e importa meses anteriores, esses gastos são descontados de novo. Para um histórico completo, use como saldo inicial o que a conta tinha no primeiro dia do histórico.</p>
-    <p><b>Cartões.</b> Cada compra vai para a fatura da sua data, mesmo que já esteja fechada. Inclua também os pagamentos de cartão desses meses: sem eles, essas faturas ficam com saldo pendente. As compras de uma fatura que você já pagou ficam à parte e não entram a menos que você as marque: se a fatura está quitada, o mais provável é que sobrem.</p>
-    <p>Antes de adicionar, a prévia avisa sobre as duas coisas.</p>
+        </div>
+      </details>
+      <details id="historial">
+        <summary><span class="q"><b>Se você importar muito histórico</b><small>Saldos iniciais e faturas do cartão</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+              <p>O mais simples é importar o que falta desde que você começou a usar o SPNT. Se quiser trazer meses ou anos anteriores, tenha duas coisas em mente:</p>
+              <p><b>Contas.</b> O saldo de uma conta é o saldo inicial mais as transações. Se você criou a conta com o saldo de hoje e importa meses anteriores, esses gastos são descontados de novo. Para um histórico completo, use como saldo inicial o que a conta tinha no primeiro dia do histórico.</p>
+              <p><b>Cartões.</b> Cada compra vai para a fatura da sua data, mesmo que já esteja fechada. Inclua também os pagamentos de cartão desses meses: sem eles, essas faturas ficam com saldo pendente. As compras de uma fatura que você já pagou ficam à parte e não entram a menos que você as marque: se a fatura está quitada, o mais provável é que sobrem.</p>
+              <p>Antes de adicionar, a prévia avisa sobre as duas coisas.</p>
+        </div>
+      </details>
+    </div>
 
     <h2 class="group-title">Perguntas</h2>
     <div class="accordion">
@@ -135,12 +154,6 @@ Categorias de receitas: [suas categorias de receitas]</code></pre></div>
         <summary><span class="q"><b>E se eu importar o mesmo arquivo duas vezes?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p>Linhas com o mesmo external_id são puladas. As que não têm e parecem algo que já existe (mesmo valor, mesma conta, datas próximas) aparecem como possíveis duplicatas e só entram se você marcar.</p>
-        </div>
-      </details>
-      <details id="deshacer">
-        <summary><span class="q"><b>Como desfaço uma importação?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body">
-          <p>Na mesma tela, em “Importações”, cada uma tem “Desfazer”, que apaga as transações que ela adicionou.</p>
         </div>
       </details>
       <details id="no-existe">

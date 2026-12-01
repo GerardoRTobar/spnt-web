@@ -51,49 +51,63 @@
 
   <main id="contenido" class="wrap doc">
     <h1>Buchungen importieren</h1>
-    <p class="dek">So baust du die Datei, um Buchungen zu SPNT hinzuzufügen.</p>
-    <p class="lead">In der App fügt Einstellungen › Daten › Buchungen importieren Buchungen aus einer CSV-Datei hinzu, ohne etwas Vorhandenes zu löschen. Vorher siehst du, was übernommen wird, was doppelt aussieht und was Fehler hat.</p>
+    <p class="dek">Hol deine Buchungen aus einer Datei, statt sie einzeln einzutippen.</p>
+    <p class="lead">Die CSV deiner Bank, eine Tabelle oder eine Datei von deiner KI – alles geht. Es wird nur hinzugefügt: Nichts, was du schon hast, wird gelöscht, und du siehst alles, bevor es dazukommt.</p>
 
-    <h2 class="group-title">Die Datei</h2>
-    <p>Eine CSV-Datei in UTF-8 mit einer Zeile pro Buchung. Die erste Zeile ist die Kopfzeile. Kommas oder Semikolons gehen beide, die Reihenfolge der Spalten ist egal. Die Spaltennamen bleiben englisch, genau wie in der Tabelle.</p>
-
-    <h2 class="group-title">Spalten</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Spalte</th><th>Pflicht</th><th>Inhalt</th></tr></thead>
-        <tbody>
-          <tr><td><code>date</code></td><td>Ja</td><td>Das Datum als JJJJ-MM-TT, zum Beispiel 2026-11-20.</td></tr>
-          <tr><td><code>amount</code></td><td>Ja</td><td>Eine Zahl mit Dezimalpunkt, ohne Währungssymbol oder Tausendertrennzeichen. Negativ, wenn Geld abging, positiv, wenn es einging.</td></tr>
-          <tr><td><code>kind</code></td><td>Nein</td><td>Leer: ergibt sich aus dem Vorzeichen und daraus, ob es ein Konto oder eine Karte ist. Sonst: expense, income, transfer, cardCharge, cardCredit oder cardPayment.</td></tr>
-          <tr><td><code>account</code></td><td>Ja</td><td>Der Name eines Kontos oder einer Karte, wie in der App. Groß-/Kleinschreibung und Akzente sind egal.</td></tr>
-          <tr><td><code>destination</code></td><td>Bei transfer und cardPayment</td><td>Das Zielkonto oder die Karte, die du bezahlst.</td></tr>
-          <tr><td><code>category, subcategory</code></td><td>Nein</td><td>Wie in der App. Leer: ohne Kategorie.</td></tr>
-          <tr><td><code>note</code></td><td>Nein</td><td>Die Beschreibung, zum Beispiel der Händler.</td></tr>
-          <tr><td><code>tags</code></td><td>Nein</td><td>Tags, getrennt durch |.</td></tr>
-          <tr><td><code>currency</code></td><td>Nein</td><td>Ein dreistelliger Code wie EUR. Leer: deine Hauptwährung.</td></tr>
-          <tr><td><code>statement</code></td><td>Nein</td><td>Nur Karten: das Abschlussdatum der Kreditkartenabrechnung, wenn du sie wählen willst.</td></tr>
-          <tr><td><code>pending</code></td><td>Nein</td><td>true, wenn noch zu zahlen.</td></tr>
-          <tr><td><code>external_id</code></td><td>Nein, aber empfohlen</td><td>Eine feste Kennung aus der Quelle: die ID der E-Mail oder die Autorisierungsnummer. Damit entstehen beim erneuten Import derselben Datei keine Duplikate.</td></tr>
-        </tbody>
-      </table>
+    <h2 class="group-title">In 3 Schritten</h2>
+    <ol class="steps">
+      <li><b>Datei erstellen.</b> Öffne in SPNT Einstellungen › Daten › <b>Buchungen importieren</b>. Füll die Vorlage aus oder tippe auf <b>Lass deine KI sie erstellen</b>: Die Anweisungen werden kopiert; füg sie zusammen mit deinen Kontoauszügen in ChatGPT, Claude oder deine KI ein und sichere die CSV, die du zurückbekommst.</li>
+      <li><b>Auswählen.</b> Tippe auf <b>Datei wählen</b> und such sie in Dateien. Du kannst sie auch aus Mail oder Dateien mit „Öffnen mit… › SPNT“ öffnen.</li>
+      <li><b>Prüfen und hinzufügen.</b> Die Vorschau zeigt, was dazukommt, was doppelt aussieht und was Fehler hat. Tippe auf <b>Hinzufügen</b>. Danach kannst du jede Buchung bearbeiten oder den ganzen Import rückgängig machen.</li>
+    </ol>
+    <div class="flow">
+      <figure class="flow-item">
+        <div class="iphone"><img src="/img/de/importar/pantalla.jpg" width="598" height="1300" alt="Der Bildschirm Buchungen importieren mit Fülle die Vorlage aus und Lass deine KI sie erstellen." loading="lazy"></div>
+        <figcaption>Die zwei Wege zur Datei.</figcaption>
+      </figure>
+      <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure class="flow-item">
+        <div class="iphone"><video class="loop" data-loop="/video/de/clip-importar" poster="/video/de/clip-importar.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Video: Datei wählen wird getippt, meine-buchungen.csv in Dateien gewählt, die Vorschau zeigt 6 neue Buchungen, dann Hinzufügen und Prüfen und bearbeiten."></video></div>
+        <figcaption>Datei wählen, prüfen und hinzufügen.</figcaption>
+      </figure>
     </div>
 
-    <h2 class="group-title">Beispiel</h2>
-    <pre class="code"><code>date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
-2026-11-20,-12.50,,Visa,,Lebensmittel,Restaurants,Pizza Hut,,,gmail:18c3f2a9b
-2026-11-21,-8.99,,Visa,,Unterhaltung,Streaming,NETFLIX.COM,,,gmail:18c3f9d01
-2026-11-22,100,transfer,Hauptbank,Ersparnisse,,,,,,
-2026-11-23,1200,,Hauptbank,,Gehalt,Lohn,Gehalt November,,,</code></pre>
-
-    <h2 class="group-title">Mit deinem Assistenten</h2>
-    <p>Wenn du magst, erstellt dir dein KI-Assistent (ChatGPT, Claude…) die Datei. Was du ihm gibst, bleibt bei diesem Dienst, nach dessen Regeln:</p>
-    <ol class="steps">
-      <li>Öffne in der App Einstellungen › Daten › Buchungen importieren und tippe auf „Lass deine KI sie erstellen“. Die Anleitung wird kopiert, mit deinen Konten, Karten und Kategorien.</li>
-      <li>Füge sie zusammen mit deinen E-Mails, Kontoauszügen oder was du hast in deinen Assistenten ein.</li>
-      <li>Speichere die CSV, die er zurückgibt, und wähle sie in der App, oder öffne sie in Dateien oder Mail mit „Öffnen mit… › SPNT“.</li>
-    </ol>
-
-    <p>App nicht zur Hand? Kopier die Anleitung, ergänze am Ende deine Konten, Karten und Kategorien und füg sie in deinen Assistenten ein:</p>
+    <h2 class="group-title">Mehr Details</h2>
+    <div class="accordion">
+      <details id="a-mano">
+        <summary><span class="q"><b>Die Datei selbst erstellen</b><small>Spalten und ein Beispiel</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Eine CSV mit einer Zeile pro Buchung und der Kopfzeile oben. <code>date</code> (JJJJ-MM-TT), <code>amount</code> (negativ, wenn Geld abging) und <code>account</code>, benannt wie in der App, reichen. Der Rest ist optional.</p>
+          <pre class="code"><code>date,amount,account,category,subcategory,note
+2026-11-26,-46.20,Visa Gold,Lebensmittel,Supermarkt,FreshMart
+2026-11-27,-12.50,Visa Gold,Lebensmittel,Restaurants,Pizzeria Roma
+2026-12-01,-9.80,Hauptbank,Transport,Uber / Taxi,Uber</code></pre>
+          <h3>Alle Spalten</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Spalte</th><th>Pflicht</th><th>Inhalt</th></tr></thead>
+              <tbody>
+                <tr><td><code>date</code></td><td>Ja</td><td>Das Datum als JJJJ-MM-TT, zum Beispiel 2026-11-20.</td></tr>
+                <tr><td><code>amount</code></td><td>Ja</td><td>Eine Zahl mit Dezimalpunkt, ohne Währungssymbol oder Tausendertrennzeichen. Negativ, wenn Geld abging, positiv, wenn es einging.</td></tr>
+                <tr><td><code>kind</code></td><td>Nein</td><td>Leer: ergibt sich aus dem Vorzeichen und daraus, ob es ein Konto oder eine Karte ist. Sonst: expense, income, transfer, cardCharge, cardCredit oder cardPayment.</td></tr>
+                <tr><td><code>account</code></td><td>Ja</td><td>Der Name eines Kontos oder einer Karte, wie in der App. Groß-/Kleinschreibung und Akzente sind egal.</td></tr>
+                <tr><td><code>destination</code></td><td>Bei transfer und cardPayment</td><td>Das Zielkonto oder die Karte, die du bezahlst.</td></tr>
+                <tr><td><code>category, subcategory</code></td><td>Nein</td><td>Wie in der App. Leer: ohne Kategorie.</td></tr>
+                <tr><td><code>note</code></td><td>Nein</td><td>Die Beschreibung, zum Beispiel der Händler.</td></tr>
+                <tr><td><code>tags</code></td><td>Nein</td><td>Tags, getrennt durch |.</td></tr>
+                <tr><td><code>currency</code></td><td>Nein</td><td>Ein dreistelliger Code wie EUR. Leer: deine Hauptwährung.</td></tr>
+                <tr><td><code>statement</code></td><td>Nein</td><td>Nur Karten: das Abschlussdatum der Kreditkartenabrechnung, wenn du sie wählen willst.</td></tr>
+                <tr><td><code>pending</code></td><td>Nein</td><td>true, wenn noch zu zahlen.</td></tr>
+                <tr><td><code>external_id</code></td><td>Nein, aber empfohlen</td><td>Eine feste Kennung aus der Quelle: die ID der E-Mail oder die Autorisierungsnummer. Damit entstehen beim erneuten Import derselben Datei keine Duplikate.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details id="con-ia">
+        <summary><span class="q"><b>Die Anweisungen für deine KI</b><small>Wenn du die App nicht zur Hand hast</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Was du deiner KI gibst, bleibt bei diesem Dienst, nach seinen Regeln. Kopier die Anweisungen, ergänz am Ende deine Konten, Karten und Kategorien und füg sie mit deinen Buchungen ein:</p>
     <div class="copyable"><button type="button" class="copy-btn" data-done="Kopiert">Kopieren</button><pre class="code"><code>Wandle meine Buchungen in eine herunterladbare CSV-Datei für den Import in die App SPNT um. Eine Zeile pro Buchung, mit genau dieser Kopfzeile:
 date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
 
@@ -115,13 +129,18 @@ Meine Konten: [deine Konten]
 Meine Karten: [deine Karten]
 Ausgabenkategorien: [deine Ausgabenkategorien]
 Einnahmenkategorien: [deine Einnahmenkategorien]</code></pre></div>
-
-
-    <h2 class="group-title">Wenn du viel Verlauf importierst</h2>
-    <p>Am einfachsten importierst du, was seit deinem Start mit SPNT fehlt. Willst du frühere Monate oder Jahre übernehmen, beachte zwei Dinge:</p>
-    <p><b>Konten.</b> Der Kontostand ist der Anfangssaldo plus die Buchungen. Hast du das Konto mit dem heutigen Stand angelegt und importierst frühere Monate, werden diese Ausgaben noch einmal abgezogen. Für einen vollständigen Verlauf setz als Anfangssaldo den Stand am ersten Tag des Verlaufs.</p>
-    <p><b>Karten.</b> Jeder Kauf landet in der Abrechnung seines Datums, auch wenn sie schon abgeschlossen ist. Nimm auch die Kartenzahlungen dieser Monate auf: Fehlen sie, bleibt in diesen Abrechnungen ein offener Betrag. Käufe aus einer schon bezahlten Abrechnung werden beiseitegelegt und nur hinzugefügt, wenn du sie markierst: Ist die Abrechnung ausgeglichen, sind sie höchstwahrscheinlich überflüssig.</p>
-    <p>Vor dem Hinzufügen weist dich die Vorschau auf beides hin.</p>
+        </div>
+      </details>
+      <details id="historial">
+        <summary><span class="q"><b>Wenn du viel Verlauf importierst</b><small>Anfangssalden und Kartenabrechnungen</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+              <p>Am einfachsten importierst du, was seit deinem Start mit SPNT fehlt. Willst du frühere Monate oder Jahre übernehmen, beachte zwei Dinge:</p>
+              <p><b>Konten.</b> Der Kontostand ist der Anfangssaldo plus die Buchungen. Hast du das Konto mit dem heutigen Stand angelegt und importierst frühere Monate, werden diese Ausgaben noch einmal abgezogen. Für einen vollständigen Verlauf setz als Anfangssaldo den Stand am ersten Tag des Verlaufs.</p>
+              <p><b>Karten.</b> Jeder Kauf landet in der Abrechnung seines Datums, auch wenn sie schon abgeschlossen ist. Nimm auch die Kartenzahlungen dieser Monate auf: Fehlen sie, bleibt in diesen Abrechnungen ein offener Betrag. Käufe aus einer schon bezahlten Abrechnung werden beiseitegelegt und nur hinzugefügt, wenn du sie markierst: Ist die Abrechnung ausgeglichen, sind sie höchstwahrscheinlich überflüssig.</p>
+              <p>Vor dem Hinzufügen weist dich die Vorschau auf beides hin.</p>
+        </div>
+      </details>
+    </div>
 
     <h2 class="group-title">Fragen</h2>
     <div class="accordion">
@@ -135,12 +154,6 @@ Einnahmenkategorien: [deine Einnahmenkategorien]</code></pre></div>
         <summary><span class="q"><b>Was, wenn ich dieselbe Datei zweimal importiere?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p>Zeilen mit derselben external_id werden übersprungen. Zeilen ohne, die etwas Vorhandenem ähneln (gleicher Betrag, gleiches Konto, nahe Daten), erscheinen als mögliche Duplikate und werden nur übernommen, wenn du sie einschaltest.</p>
-        </div>
-      </details>
-      <details id="deshacer">
-        <summary><span class="q"><b>Wie mache ich einen Import rückgängig?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body">
-          <p>Auf demselben Bildschirm hat unter „Importe“ jeder Import „Rückgängig“, das die hinzugefügten Buchungen löscht.</p>
         </div>
       </details>
       <details id="no-existe">
