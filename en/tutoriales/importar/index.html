@@ -51,49 +51,63 @@
 
   <main id="contenido" class="wrap doc">
     <h1>Import transactions</h1>
-    <p class="dek">How to build the file to add transactions to SPNT.</p>
-    <p class="lead">In the app, Settings › Data › Import transactions adds transactions from a CSV without deleting anything you already have. Before adding, you see what goes in, what looks repeated and what has errors.</p>
+    <p class="dek">Bring in your transactions from a file instead of typing them one by one.</p>
+    <p class="lead">Your bank’s CSV, a spreadsheet or a file your AI builds all work. It only adds: nothing you already have is deleted, and you see everything before it’s added.</p>
 
-    <h2 class="group-title">The file</h2>
-    <p>A UTF-8 CSV with one row per transaction. The first row is the header. Commas or semicolons both work, and column order doesn’t matter. Column names are in English, exactly as in the table.</p>
-
-    <h2 class="group-title">Columns</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Column</th><th>Required</th><th>What it holds</th></tr></thead>
-        <tbody>
-          <tr><td><code>date</code></td><td>Yes</td><td>The date as YYYY-MM-DD, for example 2026-11-20.</td></tr>
-          <tr><td><code>amount</code></td><td>Yes</td><td>A number with a decimal point, no currency symbol or thousands separator. Negative if money went out, positive if it came in.</td></tr>
-          <tr><td><code>kind</code></td><td>No</td><td>Empty: worked out from the sign and whether it’s an account or a card. Otherwise: expense, income, transfer, cardCharge, cardCredit or cardPayment.</td></tr>
-          <tr><td><code>account</code></td><td>Yes</td><td>The name of an account or card, as it is in the app. Case and accents don’t matter.</td></tr>
-          <tr><td><code>destination</code></td><td>For transfer and cardPayment</td><td>The destination account, or the card you’re paying.</td></tr>
-          <tr><td><code>category, subcategory</code></td><td>No</td><td>As they are in the app. Empty: uncategorized.</td></tr>
-          <tr><td><code>note</code></td><td>No</td><td>The description, for example the merchant.</td></tr>
-          <tr><td><code>tags</code></td><td>No</td><td>Tags separated by |.</td></tr>
-          <tr><td><code>currency</code></td><td>No</td><td>A 3-letter code such as EUR. Empty: your main currency.</td></tr>
-          <tr><td><code>statement</code></td><td>No</td><td>Cards only: the statement’s closing date, if you want to pick it.</td></tr>
-          <tr><td><code>pending</code></td><td>No</td><td>true if it’s still to be paid.</td></tr>
-          <tr><td><code>external_id</code></td><td>No, but recommended</td><td>A stable id from the source: the email’s id or the authorization number. With it, importing the same file again duplicates nothing.</td></tr>
-        </tbody>
-      </table>
+    <h2 class="group-title">In 3 steps</h2>
+    <ol class="steps">
+      <li><b>Build the file.</b> In SPNT, open Settings › Data › <b>Import transactions</b>. Fill in the template, or tap <b>Let your AI build it for you</b>: the instructions are copied; paste them into ChatGPT, Claude or whichever AI you use along with your statements, and save the CSV it gives back.</li>
+      <li><b>Choose it.</b> Tap <b>Choose file</b> and find it in Files. You can also open it from Mail or Files with “Open with… › SPNT”.</li>
+      <li><b>Review and add.</b> The preview shows what goes in, what looks like a duplicate and what has errors. Tap <b>Add</b>. Afterwards you can edit each transaction or undo the whole import.</li>
+    </ol>
+    <div class="flow">
+      <figure class="flow-item">
+        <div class="iphone"><img src="/img/en/importar/pantalla.jpg" width="598" height="1300" alt="The Import transactions screen, with Fill in the template and Let your AI build it for you." loading="lazy"></div>
+        <figcaption>The two ways to build the file.</figcaption>
+      </figure>
+      <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure class="flow-item">
+        <div class="iphone"><video class="loop" data-loop="/video/en/clip-importar" poster="/video/en/clip-importar.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Video: Choose file is tapped, my-transactions.csv is picked in Files, the preview shows 6 new transactions, Add is tapped and then Review and edit."></video></div>
+        <figcaption>Choose the file, review it and add it.</figcaption>
+      </figure>
     </div>
 
-    <h2 class="group-title">Example</h2>
-    <pre class="code"><code>date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
-2026-11-20,-12.50,,Visa,,Food,Restaurants,Pizza Hut,,,gmail:18c3f2a9b
-2026-11-21,-8.99,,Visa,,Entertainment,Streaming,NETFLIX.COM,,,gmail:18c3f9d01
-2026-11-22,100,transfer,Main Bank,Savings,,,,,,
-2026-11-23,1200,,Main Bank,,Salary,,Paycheck,,,</code></pre>
-
-    <h2 class="group-title">With your assistant</h2>
-    <p>If you like, your AI assistant (ChatGPT, Claude…) can build the file for you. Whatever you give it stays with that service, under its rules:</p>
-    <ol class="steps">
-      <li>In the app, open Settings › Data › Import transactions and tap “Let your AI build it for you”. It copies the instructions, with your accounts, cards and categories.</li>
-      <li>Paste them into your assistant along with your emails, statements or whatever you have.</li>
-      <li>Save the CSV it gives back and choose it in the app, or open it from Files or Mail with “Open with… › SPNT”.</li>
-    </ol>
-
-    <p>App not handy? Copy the instructions, fill in your accounts, cards and categories at the end, and paste them into your assistant:</p>
+    <h2 class="group-title">More details</h2>
+    <div class="accordion">
+      <details id="a-mano">
+        <summary><span class="q"><b>Build the file by hand</b><small>Columns and an example</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>A CSV with one row per transaction and the header in the first row. <code>date</code> (YYYY-MM-DD), <code>amount</code> (negative if money went out) and <code>account</code>, named as in the app, are enough. Everything else is optional.</p>
+          <pre class="code"><code>date,amount,account,category,subcategory,note
+2026-11-26,-46.20,Visa Gold,Food,Groceries,FreshMart
+2026-11-27,-12.50,Visa Gold,Food,Restaurants,Pizzeria Roma
+2026-12-01,-9.80,Main Bank,Transportation,Uber / Taxi,Uber</code></pre>
+          <h3>All columns</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Column</th><th>Required</th><th>What it holds</th></tr></thead>
+              <tbody>
+                <tr><td><code>date</code></td><td>Yes</td><td>The date as YYYY-MM-DD, for example 2026-11-20.</td></tr>
+                <tr><td><code>amount</code></td><td>Yes</td><td>A number with a decimal point, no currency symbol or thousands separator. Negative if money went out, positive if it came in.</td></tr>
+                <tr><td><code>kind</code></td><td>No</td><td>Empty: worked out from the sign and whether it’s an account or a card. Otherwise: expense, income, transfer, cardCharge, cardCredit or cardPayment.</td></tr>
+                <tr><td><code>account</code></td><td>Yes</td><td>The name of an account or card, as it is in the app. Case and accents don’t matter.</td></tr>
+                <tr><td><code>destination</code></td><td>For transfer and cardPayment</td><td>The destination account, or the card you’re paying.</td></tr>
+                <tr><td><code>category, subcategory</code></td><td>No</td><td>As they are in the app. Empty: uncategorized.</td></tr>
+                <tr><td><code>note</code></td><td>No</td><td>The description, for example the merchant.</td></tr>
+                <tr><td><code>tags</code></td><td>No</td><td>Tags separated by |.</td></tr>
+                <tr><td><code>currency</code></td><td>No</td><td>A 3-letter code such as EUR. Empty: your main currency.</td></tr>
+                <tr><td><code>statement</code></td><td>No</td><td>Cards only: the statement’s closing date, if you want to pick it.</td></tr>
+                <tr><td><code>pending</code></td><td>No</td><td>true if it’s still to be paid.</td></tr>
+                <tr><td><code>external_id</code></td><td>No, but recommended</td><td>A stable id from the source: the email’s id or the authorization number. With it, importing the same file again duplicates nothing.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details id="con-ia">
+        <summary><span class="q"><b>The instructions for your AI</b><small>If you don’t have the app at hand</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Whatever you give your AI stays with that service, under its rules. Copy the instructions, fill in your accounts, cards and categories at the end and paste them along with your transactions:</p>
     <div class="copyable"><button type="button" class="copy-btn" data-done="Copied">Copy</button><pre class="code"><code>Turn my transactions into a downloadable CSV file to import into the SPNT app. One row per transaction, with this exact header:
 date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
 
@@ -115,13 +129,18 @@ My accounts: [your accounts]
 My cards: [your cards]
 Expense categories: [your expense categories]
 Income categories: [your income categories]</code></pre></div>
-
-
-    <h2 class="group-title">If you import a lot of history</h2>
-    <p>The simplest is to import what’s missing since you started using SPNT. If you want to bring in earlier months or years, keep two things in mind:</p>
-    <p><b>Accounts.</b> An account’s balance is its opening balance plus its transactions. If you created the account with today’s balance and import earlier months, those expenses are subtracted again. For a full history, set the opening balance to what the account had on the first day of that history.</p>
-    <p><b>Cards.</b> Each purchase goes to the statement of its date, even if it’s already closed. Include the card payments for those months too: without them, those statements show a balance due. Purchases in a statement you already paid are set apart and left out unless you mark them: if the statement is settled, they most likely don’t belong.</p>
-    <p>Before adding, the preview warns you about both.</p>
+        </div>
+      </details>
+      <details id="historial">
+        <summary><span class="q"><b>If you import a lot of history</b><small>Opening balances and card statements</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+              <p>The simplest is to import what’s missing since you started using SPNT. If you want to bring in earlier months or years, keep two things in mind:</p>
+              <p><b>Accounts.</b> An account’s balance is its opening balance plus its transactions. If you created the account with today’s balance and import earlier months, those expenses are subtracted again. For a full history, set the opening balance to what the account had on the first day of that history.</p>
+              <p><b>Cards.</b> Each purchase goes to the statement of its date, even if it’s already closed. Include the card payments for those months too: without them, those statements show a balance due. Purchases in a statement you already paid are set apart and left out unless you mark them: if the statement is settled, they most likely don’t belong.</p>
+              <p>Before adding, the preview warns you about both.</p>
+        </div>
+      </details>
+    </div>
 
     <h2 class="group-title">Questions</h2>
     <div class="accordion">
@@ -135,12 +154,6 @@ Income categories: [your income categories]</code></pre></div>
         <summary><span class="q"><b>What if I import the same file twice?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p>Rows with the same external_id are skipped. Rows without one that look like something already there (same amount, same account, nearby dates) show up as possible duplicates and don’t go in unless you turn them on.</p>
-        </div>
-      </details>
-      <details id="deshacer">
-        <summary><span class="q"><b>How do I undo an import?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body">
-          <p>On the same screen, under “Imports”, each one has “Undo”, which deletes the transactions it added.</p>
         </div>
       </details>
       <details id="no-existe">

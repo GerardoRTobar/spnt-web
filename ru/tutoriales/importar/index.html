@@ -51,49 +51,63 @@
 
   <main id="contenido" class="wrap doc">
     <h1>Импорт операций</h1>
-    <p class="dek">Как подготовить файл, чтобы добавить операции в SPNT.</p>
-    <p class="lead">В приложении «Настройки › Данные › Импорт операций» добавляет операции из CSV, ничего не удаляя. Перед добавлением видно, что войдёт, что похоже на повтор и где ошибки.</p>
+    <p class="dek">Перенесите операции из файла, не вводя их по одной.</p>
+    <p class="lead">Подойдёт CSV из банка, таблица или файл, который подготовит ваш ИИ. Импорт только добавляет: ничего из того, что уже есть, не удаляется, и перед добавлением вы видите всё.</p>
 
-    <h2 class="group-title">Файл</h2>
-    <p>CSV в UTF-8, одна строка на операцию. Первая строка — заголовок. Подойдут запятые или точки с запятой, порядок столбцов не важен. Названия столбцов пишутся по-английски, как в таблице.</p>
-
-    <h2 class="group-title">Столбцы</h2>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th>Столбец</th><th>Обязателен</th><th>Что в нём</th></tr></thead>
-        <tbody>
-          <tr><td><code>date</code></td><td>Да</td><td>Дата в формате ГГГГ-ММ-ДД, например 2026-11-20.</td></tr>
-          <tr><td><code>amount</code></td><td>Да</td><td>Число с десятичной точкой, без символа валюты и разделителя тысяч. Отрицательное, если деньги ушли, положительное, если пришли.</td></tr>
-          <tr><td><code>kind</code></td><td>Нет</td><td>Пусто: определяется по знаку и по тому, счёт это или карта. Иначе: expense, income, transfer, cardCharge, cardCredit или cardPayment.</td></tr>
-          <tr><td><code>account</code></td><td>Да</td><td>Название счёта или карты, как в приложении. Регистр и диакритика не важны.</td></tr>
-          <tr><td><code>destination</code></td><td>Для transfer и cardPayment</td><td>Счёт зачисления или карта, которую вы погашаете.</td></tr>
-          <tr><td><code>category, subcategory</code></td><td>Нет</td><td>Как в приложении. Пусто — без категории.</td></tr>
-          <tr><td><code>note</code></td><td>Нет</td><td>Описание, например магазин.</td></tr>
-          <tr><td><code>tags</code></td><td>Нет</td><td>Теги через |.</td></tr>
-          <tr><td><code>currency</code></td><td>Нет</td><td>Трёхбуквенный код, например EUR. Пусто — основная валюта.</td></tr>
-          <tr><td><code>statement</code></td><td>Нет</td><td>Только для карт: дата закрытия выписки, если хотите выбрать её сами.</td></tr>
-          <tr><td><code>pending</code></td><td>Нет</td><td>true, если ещё не оплачено.</td></tr>
-          <tr><td><code>external_id</code></td><td>Нет, но желательно</td><td>Постоянный идентификатор из источника: id письма или номер авторизации. С ним повторный импорт того же файла ничего не дублирует.</td></tr>
-        </tbody>
-      </table>
+    <h2 class="group-title">За 3 шага</h2>
+    <ol class="steps">
+      <li><b>Подготовьте файл.</b> В SPNT откройте Настройки › Данные › <b>Импорт операций</b>. Заполните шаблон или нажмите <b>Пусть ИИ сделает его за тебя</b>: инструкции скопируются; вставьте их в ChatGPT, Claude или другой ИИ вместе с выписками и сохраните CSV, который он вернёт.</li>
+      <li><b>Выберите его.</b> Нажмите <b>Выбрать файл</b> и найдите его в Файлах. Ещё можно открыть его из Почты или Файлов через «Открыть в… › SPNT».</li>
+      <li><b>Проверьте и добавьте.</b> В предпросмотре видно, что войдёт, что похоже на повтор и где ошибки. Нажмите <b>Добавить</b>. Потом можно изменить любую операцию или отменить весь импорт.</li>
+    </ol>
+    <div class="flow">
+      <figure class="flow-item">
+        <div class="iphone"><img src="/img/ru/importar/pantalla.jpg" width="598" height="1300" alt="Экран «Импорт операций» с вариантами «Заполни шаблон» и «Пусть ИИ сделает его за тебя»." loading="lazy"></div>
+        <figcaption>Два способа подготовить файл.</figcaption>
+      </figure>
+      <svg class="flow-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <figure class="flow-item">
+        <div class="iphone"><video class="loop" data-loop="/video/ru/clip-importar" poster="/video/ru/clip-importar.jpg" width="600" height="1304" muted loop playsinline preload="none" aria-label="Видео: нажимается «Выбрать файл», в Файлах выбирается moi-operatsii.csv, предпросмотр показывает 6 новых операций, нажимается «Добавить», затем «Проверить и изменить»."></video></div>
+        <figcaption>Выбираете файл, проверяете и добавляете.</figcaption>
+      </figure>
     </div>
 
-    <h2 class="group-title">Пример</h2>
-    <pre class="code"><code>date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
-2026-11-20,-12.50,,Visa,,Питание,Рестораны,Pizza Hut,,,gmail:18c3f2a9b
-2026-11-21,-8.99,,Visa,,Развлечения,Стриминг,NETFLIX.COM,,,gmail:18c3f9d01
-2026-11-22,100,transfer,Основной банк,Сбережения,,,,,,
-2026-11-23,1200,,Основной банк,,Зарплата,Оклад,Зарплата за ноябрь,,,</code></pre>
-
-    <h2 class="group-title">С ассистентом</h2>
-    <p>Если хотите, ИИ-ассистент (ChatGPT, Claude…) подготовит файл за вас. То, что вы ему передадите, останется в этом сервисе и подчиняется его правилам:</p>
-    <ol class="steps">
-      <li>В приложении откройте «Настройки › Данные › Импорт операций» и нажмите «Пусть ИИ сделает его за тебя». Скопируется инструкция с вашими счетами, картами и категориями.</li>
-      <li>Вставьте её в ассистента вместе с письмами, выписками или тем, что есть.</li>
-      <li>Сохраните CSV, который он вернёт, и выберите его в приложении или откройте из «Файлов» или «Почты» через «Открыть в… › SPNT».</li>
-    </ol>
-
-    <p>Приложения нет под рукой? Скопируйте инструкцию, впишите в конце свои счета, карты и категории и вставьте её в ассистента:</p>
+    <h2 class="group-title">Подробнее</h2>
+    <div class="accordion">
+      <details id="a-mano">
+        <summary><span class="q"><b>Подготовить файл вручную</b><small>Столбцы и пример</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>CSV: одна строка на операцию, заголовок в первой строке. Достаточно <code>date</code> (ГГГГ-ММ-ДД), <code>amount</code> (со знаком минус, если деньги ушли) и <code>account</code> — с названием как в приложении. Остальное необязательно.</p>
+          <pre class="code"><code>date,amount,account,category,subcategory,note
+2026-11-26,-46.20,Visa Gold,Питание,Супермаркет,FreshMart
+2026-11-27,-12.50,Visa Gold,Питание,Рестораны,Pizzeria Roma
+2026-12-01,-9.80,Основной банк,Транспорт,Uber / Такси,Uber</code></pre>
+          <h3>Все столбцы</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Столбец</th><th>Обязателен</th><th>Что в нём</th></tr></thead>
+              <tbody>
+                <tr><td><code>date</code></td><td>Да</td><td>Дата в формате ГГГГ-ММ-ДД, например 2026-11-20.</td></tr>
+                <tr><td><code>amount</code></td><td>Да</td><td>Число с десятичной точкой, без символа валюты и разделителя тысяч. Отрицательное, если деньги ушли, положительное, если пришли.</td></tr>
+                <tr><td><code>kind</code></td><td>Нет</td><td>Пусто: определяется по знаку и по тому, счёт это или карта. Иначе: expense, income, transfer, cardCharge, cardCredit или cardPayment.</td></tr>
+                <tr><td><code>account</code></td><td>Да</td><td>Название счёта или карты, как в приложении. Регистр и диакритика не важны.</td></tr>
+                <tr><td><code>destination</code></td><td>Для transfer и cardPayment</td><td>Счёт зачисления или карта, которую вы погашаете.</td></tr>
+                <tr><td><code>category, subcategory</code></td><td>Нет</td><td>Как в приложении. Пусто — без категории.</td></tr>
+                <tr><td><code>note</code></td><td>Нет</td><td>Описание, например магазин.</td></tr>
+                <tr><td><code>tags</code></td><td>Нет</td><td>Теги через |.</td></tr>
+                <tr><td><code>currency</code></td><td>Нет</td><td>Трёхбуквенный код, например EUR. Пусто — основная валюта.</td></tr>
+                <tr><td><code>statement</code></td><td>Нет</td><td>Только для карт: дата закрытия выписки, если хотите выбрать её сами.</td></tr>
+                <tr><td><code>pending</code></td><td>Нет</td><td>true, если ещё не оплачено.</td></tr>
+                <tr><td><code>external_id</code></td><td>Нет, но желательно</td><td>Постоянный идентификатор из источника: id письма или номер авторизации. С ним повторный импорт того же файла ничего не дублирует.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <details id="con-ia">
+        <summary><span class="q"><b>Инструкции для вашего ИИ</b><small>Если приложения нет под рукой</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+          <p>Всё, что вы передаёте ИИ, остаётся в этом сервисе по его правилам. Скопируйте инструкции, допишите в конце свои счета, карты и категории и вставьте вместе с операциями:</p>
     <div class="copyable"><button type="button" class="copy-btn" data-done="Скопировано">Копировать</button><pre class="code"><code>Преобразуй мои операции в CSV-файл для скачивания, чтобы импортировать его в приложение SPNT. Одна строка на операцию, ровно с таким заголовком:
 date,amount,kind,account,destination,category,subcategory,note,tags,currency,external_id
 
@@ -115,13 +129,18 @@ date,amount,kind,account,destination,category,subcategory,note,tags,currency,ext
 Мои карты: [ваши карты]
 Категории расходов: [ваши категории расходов]
 Категории доходов: [ваши категории доходов]</code></pre></div>
-
-
-    <h2 class="group-title">Если импортируете большую историю</h2>
-    <p>Проще всего импортировать то, чего не хватает с начала работы в SPNT. Если хотите перенести более ранние месяцы или годы, учтите две вещи:</p>
-    <p><b>Счета.</b> Баланс счёта — это начальный остаток плюс операции. Если счёт создан с сегодняшним балансом, а вы импортируете прошлые месяцы, эти расходы вычтутся ещё раз. Для полной истории укажите начальным остатком баланс счёта в первый день истории.</p>
-    <p><b>Карты.</b> Каждая покупка попадает в выписку своей даты, даже если та уже закрыта. Добавьте и платежи по карте за эти месяцы: без них в выписках останется долг. Покупки из уже оплаченной выписки откладываются и не добавляются, пока вы их не отметите: если выписка закрыта, скорее всего, они лишние.</p>
-    <p>Перед добавлением предпросмотр предупредит об обоих случаях.</p>
+        </div>
+      </details>
+      <details id="historial">
+        <summary><span class="q"><b>Если импортируете большую историю</b><small>Начальные остатки и выписки по картам</small></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="body">
+              <p>Проще всего импортировать то, чего не хватает с начала работы в SPNT. Если хотите перенести более ранние месяцы или годы, учтите две вещи:</p>
+              <p><b>Счета.</b> Баланс счёта — это начальный остаток плюс операции. Если счёт создан с сегодняшним балансом, а вы импортируете прошлые месяцы, эти расходы вычтутся ещё раз. Для полной истории укажите начальным остатком баланс счёта в первый день истории.</p>
+              <p><b>Карты.</b> Каждая покупка попадает в выписку своей даты, даже если та уже закрыта. Добавьте и платежи по карте за эти месяцы: без них в выписках останется долг. Покупки из уже оплаченной выписки откладываются и не добавляются, пока вы их не отметите: если выписка закрыта, скорее всего, они лишние.</p>
+              <p>Перед добавлением предпросмотр предупредит об обоих случаях.</p>
+        </div>
+      </details>
+    </div>
 
     <h2 class="group-title">Вопросы</h2>
     <div class="accordion">
@@ -135,12 +154,6 @@ date,amount,kind,account,destination,category,subcategory,note,tags,currency,ext
         <summary><span class="q"><b>А если импортировать один файл дважды?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="body">
           <p>Строки с тем же external_id пропускаются. Строки без него, похожие на уже имеющиеся (та же сумма, тот же счёт, близкие даты), показываются как возможные дубликаты и войдут, только если вы их включите.</p>
-        </div>
-      </details>
-      <details id="deshacer">
-        <summary><span class="q"><b>Как отменить импорт?</b></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="body">
-          <p>На том же экране в разделе «Импорты» у каждого есть «Отменить» — это удалит добавленные операции.</p>
         </div>
       </details>
       <details id="no-existe">
