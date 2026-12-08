@@ -10,7 +10,11 @@ GitHub Pages publica todo lo que está en `main`.
 - Análisis y Movimientos: ticks de la 1.2 (límites en el gasto por categoría, suscripciones, «Lo de siempre»,
   Deshacer, búsqueda por monto, foto del recibo).
 - Precios: «Presupuesto y metas de ahorro» encabeza la lista de Premium. Precios sin cambio ($3.99 / $29.99).
-- Pregunta nueva «¿Presupuesto y Metas son gratis?» (p7) en la portada.
+- Pregunta nueva «¿Presupuesto y Metas son gratis?» (p7) en la portada; Soporte con grupo «Presupuesto y metas».
+- «Tus compras entran solas» va primero (después de «Por qué SPNT»). En español lleva dos loops,
+  `video/es/clip-applepay` y `video/es/clip-sms`, sacados de las tomas reales de los reels de tutoriales
+  (`docs/video/src/tutorial/real-applepay`, `docs/video/src/whatsnew/sms`). Son de un iPhone en español, así que los
+  otros idiomas siguen con `img/<idioma>/captura.jpg`.
 - `description`, `og:description`, JSON-LD y el subtítulo del hero mencionan presupuesto y metas.
 
 ## El día que la App Store aprueba
