@@ -464,7 +464,7 @@
   </url>
   <url>
     <loc>https://spnt.money/privacidad/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://spnt.money/pt/privacidad/"/>
@@ -475,7 +475,7 @@
   </url>
   <url>
     <loc>https://spnt.money/en/privacidad/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://spnt.money/pt/privacidad/"/>
@@ -527,5 +527,33 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://spnt.money/de/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://spnt.money/ru/privacidad/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://spnt.money/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://spnt.money/terminos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spnt.money/terminos/"/>
+  </url>
+  <url>
+    <loc>https://spnt.money/en/terminos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spnt.money/terminos/"/>
+  </url>
+  <url>
+    <loc>https://spnt.money/reembolsos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/reembolsos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/reembolsos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spnt.money/reembolsos/"/>
+  </url>
+  <url>
+    <loc>https://spnt.money/en/reembolsos/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://spnt.money/reembolsos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://spnt.money/en/reembolsos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://spnt.money/reembolsos/"/>
   </url>
 </urlset>
