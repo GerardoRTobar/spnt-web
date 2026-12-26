@@ -209,7 +209,7 @@ nav .lang .menu a:hover { color: var(--text); background: var(--card); }
 
 /* Documentos */
 .doc { padding-top: 32px; padding-bottom: 64px; }
-.doc h1 { font-size: clamp(32px, 6vw, 42px); letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0; }
+.doc h1 { font-size: clamp(32px, 6vw, 42px); letter-spacing: -0.03em; line-height: 1.1; margin: 8px 0; overflow-wrap: break-word; hyphens: auto; }
 .doc .date, .doc .dek { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
 .doc .lead { font-size: 18px; margin: 0 0 24px; }
 .summary { background: var(--card); border-radius: 18px; padding: 22px; margin: 0 0 36px; }
